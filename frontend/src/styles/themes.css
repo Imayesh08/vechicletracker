@@ -1,0 +1,404 @@
+/* ═══════════════════════════════════════════════════════════
+   Theme System — Light & Dark Mode
+   ═══════════════════════════════════════════════════════════ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-primary: #f3f7fb;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-elevated: #ffffff;
+  --bg-input: #ffffff;
+  --bg-header: rgba(255, 255, 255, 0.88);
+  --bg-table-header: #f1f5f9;
+  --bg-table-row-hover: #f8fafc;
+  --bg-modal-overlay: rgba(15, 23, 42, 0.5);
+
+  --text-primary: #111827;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+
+  --border: #dbe4ee;
+  --border-subtle: #f1f5f9;
+
+  --accent: #0d9488;
+  --accent-dark: #0f766e;
+  --accent-light: #14b8a6;
+  --accent-glow: rgba(13, 148, 136, 0.12);
+
+  --color-primary: var(--accent);
+  --color-primary-dark: var(--accent-dark);
+  --color-primary-light: var(--accent-light);
+  --color-accent: #6366f1;
+  --color-bg: var(--bg-primary);
+  --color-bg-subtle: #e2e8f0;
+  --color-surface: var(--bg-card);
+  --color-surface-elevated: var(--bg-card-elevated);
+  --color-text: var(--text-primary);
+  --color-text-muted: var(--text-secondary);
+  --color-text-light: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-light: var(--border-subtle);
+  --color-navy: #0f172a;
+  --color-navy-light: #1e293b;
+
+  --color-success: #059669;
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #a7f3d0;
+  --color-warning: #d97706;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-danger-bg-hover: #fee2e2;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 20px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 8px 40px rgba(15, 23, 42, 0.12);
+  --shadow-glow: 0 0 0 1px rgba(13, 148, 136, 0.1), 0 8px 24px rgba(13, 148, 136, 0.12);
+
+  --shell-glow-1: rgba(13, 148, 136, 0.08);
+  --shell-glow-2: rgba(99, 102, 241, 0.05);
+
+  --stat-icon-teal: #ccfbf1;
+  --stat-icon-amber: #fef3c7;
+  --stat-icon-red: #fee2e2;
+  --stat-icon-indigo: #e0e7ff;
+
+  --vehicle-icon-bg: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%);
+  --vehicle-icon-border: #99f6e4;
+
+  --chart-grid: rgba(148, 163, 184, 0.2);
+  --chart-text: #64748b;
+
+  --placeholder: #94a3b8;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-primary: #0b1220;
+  --bg-secondary: #111827;
+  --bg-card: #151f2e;
+  --bg-card-elevated: #1b2638;
+  --bg-input: #111827;
+  --bg-header: rgba(15, 23, 42, 0.92);
+  --bg-table-header: #1b2638;
+  --bg-table-row-hover: rgba(45, 212, 191, 0.06);
+  --bg-modal-overlay: rgba(0, 0, 0, 0.65);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --border: rgba(148, 163, 184, 0.18);
+  --border-subtle: rgba(148, 163, 184, 0.1);
+
+  --accent: #14b8a6;
+  --accent-dark: #0d9488;
+  --accent-light: #2dd4bf;
+  --accent-glow: rgba(45, 212, 191, 0.15);
+
+  --color-primary: var(--accent);
+  --color-primary-dark: var(--accent-dark);
+  --color-primary-light: var(--accent-light);
+  --color-accent: #818cf8;
+  --color-bg: var(--bg-primary);
+  --color-bg-subtle: #1e293b;
+  --color-surface: var(--bg-card);
+  --color-surface-elevated: var(--bg-card-elevated);
+  --color-text: var(--text-primary);
+  --color-text-muted: var(--text-secondary);
+  --color-text-light: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-light: var(--border-subtle);
+  --color-navy: #f8fafc;
+  --color-navy-light: #e2e8f0;
+
+  --color-success: #34d399;
+  --color-success-bg: rgba(16, 185, 129, 0.12);
+  --color-success-border: rgba(16, 185, 129, 0.3);
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(245, 158, 11, 0.12);
+  --color-warning-border: rgba(245, 158, 11, 0.3);
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(239, 68, 68, 0.12);
+  --color-danger-border: rgba(239, 68, 68, 0.3);
+  --color-danger-bg-hover: rgba(239, 68, 68, 0.2);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 0 1px rgba(45, 212, 191, 0.15), 0 8px 32px rgba(45, 212, 191, 0.1);
+
+  --shell-glow-1: rgba(45, 212, 191, 0.06);
+  --shell-glow-2: rgba(99, 102, 241, 0.04);
+
+  --stat-icon-teal: rgba(45, 212, 191, 0.15);
+  --stat-icon-amber: rgba(245, 158, 11, 0.15);
+  --stat-icon-red: rgba(239, 68, 68, 0.15);
+  --stat-icon-indigo: rgba(129, 140, 248, 0.15);
+
+  --vehicle-icon-bg: rgba(45, 212, 191, 0.12);
+  --vehicle-icon-border: rgba(45, 212, 191, 0.25);
+
+  --chart-grid: rgba(148, 163, 184, 0.12);
+  --chart-text: #94a3b8;
+
+  --placeholder: #64748b;
+}
+
+/* Shared tokens */
+:root {
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --theme-transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+
+/* Smooth theme transition */
+html {
+  transition: var(--theme-transition);
+}
+
+body,
+.app-shell,
+.app-header,
+.panel,
+.auth-card,
+.vehicle-card,
+.dashboard-stat,
+.vehicle-hero,
+.tabs,
+.tab,
+.modal,
+.data-table th,
+.data-table td,
+.form-group input,
+.form-group select,
+.form-group textarea,
+.summary-card,
+.reminder-banner,
+.btn-secondary,
+.user-chip {
+  transition: var(--theme-transition);
+}
+
+/* App shell */
+.app-shell {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, var(--shell-glow-1), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, var(--shell-glow-2), transparent),
+    var(--color-bg);
+}
+
+[data-theme='dark'] .app-shell {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -15%, var(--shell-glow-1), transparent),
+    radial-gradient(ellipse 50% 35% at 100% 0%, var(--shell-glow-2), transparent),
+    var(--color-bg);
+}
+
+/* Header */
+.app-header {
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Stat icons */
+.dashboard-stat-icon.teal { background: var(--stat-icon-teal); }
+.dashboard-stat-icon.amber { background: var(--stat-icon-amber); }
+.dashboard-stat-icon.red { background: var(--stat-icon-red); }
+.dashboard-stat-icon.indigo { background: var(--stat-icon-indigo); }
+
+/* Vehicle card icon */
+.vehicle-card-icon {
+  background: var(--vehicle-icon-bg);
+  border-color: var(--vehicle-icon-border);
+}
+
+/* Badges */
+.badge-valid {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: var(--color-success-border);
+}
+
+.badge-warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: var(--color-warning-border);
+}
+
+.badge-danger {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-color: var(--color-danger-border);
+}
+
+/* Tables */
+.data-table th {
+  background: var(--bg-table-header);
+}
+
+.data-table tbody tr:hover td {
+  background: var(--bg-table-row-hover);
+}
+
+/* Forms */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--bg-input);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--placeholder);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.btn-danger {
+  border-color: var(--color-danger-border);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--color-danger-bg-hover);
+}
+
+/* Modal */
+.modal-overlay {
+  background: var(--bg-modal-overlay);
+}
+
+/* Auth form side */
+.auth-form-side {
+  background: var(--color-bg);
+}
+
+[data-theme='dark'] .auth-card {
+  box-shadow: var(--shadow-md), 0 0 0 1px var(--color-border);
+}
+
+[data-theme='dark'] .auth-form-side {
+  background: var(--bg-secondary);
+}
+
+/* Auth page toggle placement */
+.auth-page {
+  position: relative;
+}
+
+.auth-theme-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 50;
+}
+
+/* Dashboard glass cards — dark */
+[data-theme='dark'] .dashboard-page .dashboard-stat,
+[data-theme='dark'] .dashboard-page .vehicle-card,
+[data-theme='dark'] .dashboard-page .empty-state.panel {
+  background: rgba(21, 31, 46, 0.92);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme='dark'] .dashboard-page .vehicle-card:hover {
+  box-shadow: var(--shadow-glow);
+  border-color: rgba(45, 212, 191, 0.25);
+}
+
+[data-theme='dark'] .app-shell:has(.dashboard-page) {
+  background: var(--color-bg);
+}
+
+/* Dashboard scene — dark */
+[data-theme='dark'] .dash-sky {
+  background: linear-gradient(180deg, #0f172a 0%, #111827 35%, #0b1220 100%);
+  opacity: 0.85;
+}
+
+[data-theme='dark'] .dash-scene {
+  opacity: 0.55;
+}
+
+[data-theme='dark'] .dash-road-surface {
+  opacity: 0.14;
+}
+
+/* Off-road login — dark auth panel */
+[data-theme='dark'] .auth-brand--offroad {
+  background: #070d18;
+}
+
+[data-theme='dark'] .auth-brand-glass {
+  background: rgba(11, 18, 32, 0.55);
+  border-color: rgba(148, 163, 184, 0.12);
+}
+
+[data-theme='dark'] .reminder-banner-icon {
+  background: rgba(245, 158, 11, 0.18);
+}
+
+[data-theme='dark'] .reminder-banner.danger .reminder-banner-icon {
+  background: rgba(239, 68, 68, 0.18);
+}
+
+[data-theme='dark'] .vehicle-hero::after {
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.08) 0%, transparent 70%);
+}
+
+[data-theme='dark'] select option {
+  background: var(--bg-card);
+  color: var(--color-text);
+}
+
+[data-theme='dark'] .offroad-sky {
+  background: linear-gradient(180deg, #0a1628 0%, #0f1f2e 35%, #0a1a14 60%, #0b1220 100%);
+}
+
+/* Screen reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  .app-shell,
+  .app-header,
+  .panel,
+  .auth-card,
+  .vehicle-card,
+  .dashboard-stat,
+  .vehicle-hero,
+  .tabs,
+  .tab,
+  .modal,
+  .theme-toggle-thumb,
+  .theme-toggle-icon {
+    transition: none !important;
+  }
+}

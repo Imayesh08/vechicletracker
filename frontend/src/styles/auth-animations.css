@@ -1,0 +1,175 @@
+/* ── Auth page ambient lighting & entrance animations ── */
+/* Off-road scene handles left panel visuals — see offroad-scene.css */
+
+/* Left content — one-time entrance on load */
+@keyframes authFadeScale {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes authFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes authCardEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.auth-enter-icon {
+  animation: authFadeScale 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.auth-enter-heading {
+  animation: authFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.auth-enter-desc {
+  animation: authFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.auth-enter-feature-1 {
+  animation: authFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+.auth-enter-feature-2 {
+  animation: authFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
+}
+
+.auth-enter-feature-3 {
+  animation: authFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
+}
+
+/* Login card — one-time entrance */
+.auth-card-enter {
+  animation: authCardEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+/* Auth-specific input focus glow (subtle) */
+.auth-card .form-group input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Sign In button — auth page interactions */
+.auth-card .btn-primary {
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.auth-card .btn-primary:hover:not(:disabled) {
+  transform: scale(1.02);
+  filter: brightness(1.06);
+  box-shadow: 0 4px 18px rgba(13, 148, 136, 0.32);
+}
+
+.auth-card .btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+  filter: brightness(0.98);
+}
+
+/* Static base gradient on brand — off-road scene replaces this */
+.auth-brand:not(.auth-brand--offroad)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(20, 184, 166, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.auth-brand-content {
+  z-index: 1;
+}
+
+/* Tablet — reduce intensity slightly */
+@media (max-width: 900px) {
+  .auth-light-beam {
+    opacity: 0.4;
+    filter: blur(20px);
+  }
+
+  .auth-light-sweep {
+    opacity: 0.8;
+  }
+
+  .auth-particle:nth-child(3),
+  .auth-particle:nth-child(4) {
+    display: none;
+  }
+}
+
+/* Mobile — further reduce animation intensity */
+@media (max-width: 600px) {
+  .auth-light-beam {
+    opacity: 0.3;
+    animation-duration: 12s;
+  }
+
+  .auth-light-ambient {
+    animation-duration: 18s;
+  }
+
+  .auth-light-sweep {
+    display: none;
+  }
+
+  .auth-particles {
+    display: none;
+  }
+}
+
+/* Reduced motion — static subtle background only */
+@media (prefers-reduced-motion: reduce) {
+  .auth-light-beam,
+  .auth-light-ambient,
+  .auth-light-sweep,
+  .auth-particle {
+    animation: none !important;
+    opacity: 0 !important;
+    display: none;
+  }
+
+  .auth-enter-icon,
+  .auth-enter-heading,
+  .auth-enter-desc,
+  .auth-enter-feature-1,
+  .auth-enter-feature-2,
+  .auth-enter-feature-3,
+  .auth-card-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .auth-card .btn-primary:hover:not(:disabled),
+  .auth-card .btn-primary:active:not(:disabled) {
+    transform: none !important;
+    filter: none !important;
+  }
+}

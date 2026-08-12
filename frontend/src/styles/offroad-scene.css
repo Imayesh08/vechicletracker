@@ -1,0 +1,399 @@
+/* ═══════════════════════════════════════════════════════════
+   Off-Road Cinematic Login Scene
+   ═══════════════════════════════════════════════════════════ */
+
+.offroad-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.offroad-camera {
+  position: absolute;
+  inset: -2%;
+  will-change: transform;
+  --cam-base: calc(1 + var(--scroll, 0) * 0.035);
+  animation: offroadCameraZoom 26s ease-in-out infinite alternate;
+}
+
+@keyframes offroadCameraZoom {
+  0% { transform: scale(var(--cam-base)); }
+  100% { transform: scale(calc(var(--cam-base) * 1.04)); }
+}
+
+/* ── Sky & sunlight ── */
+.offroad-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #1a3a5c 0%,
+    #2d6a7a 35%,
+    #3d7a6a 60%,
+    #2d4a35 100%
+  );
+}
+
+.offroad-sun {
+  position: absolute;
+  top: 8%;
+  right: 18%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 240, 180, 0.55) 0%, rgba(251, 191, 36, 0.15) 50%, transparent 72%);
+  filter: blur(2px);
+  animation: offroadSunPulse 12s ease-in-out infinite;
+}
+
+.offroad-sun-rays {
+  position: absolute;
+  top: 5%;
+  right: 10%;
+  width: 160px;
+  height: 160px;
+  background: conic-gradient(
+    from 200deg,
+    transparent 0deg,
+    rgba(254, 240, 180, 0.04) 30deg,
+    transparent 60deg,
+    rgba(254, 240, 180, 0.03) 90deg,
+    transparent 120deg
+  );
+  border-radius: 50%;
+  filter: blur(8px);
+  animation: offroadSunPulse 12s ease-in-out infinite reverse;
+}
+
+@keyframes offroadSunPulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+/* ── Parallax layers ── */
+.offroad-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.offroad-layer[data-depth='1'] {
+  transform: translate3d(
+    calc(var(--px, 0) * -6px),
+    calc(var(--py, 0) * -4px),
+    0
+  );
+}
+
+.offroad-layer[data-depth='2'] {
+  transform: translate3d(
+    calc(var(--px, 0) * -12px),
+    calc(var(--py, 0) * -8px),
+    0
+  );
+}
+
+.offroad-layer[data-depth='3'] {
+  transform: translate3d(
+    calc(var(--px, 0) * -18px),
+    calc(var(--py, 0) * -12px),
+    0
+  );
+}
+
+.offroad-layer[data-depth='4'] {
+  transform: translate3d(
+    calc(var(--px, 0) * -24px),
+    calc(var(--py, 0) * -16px),
+    0
+  );
+}
+
+.offroad-mountains-svg,
+.offroad-main-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Clouds ── */
+.offroad-cloud {
+  position: absolute;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.08);
+  filter: blur(12px);
+}
+
+.offroad-cloud::before,
+.offroad-cloud::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.offroad-cloud-1 {
+  width: 100px;
+  height: 28px;
+  top: 12%;
+  left: -15%;
+  animation: offroadCloudDrift 55s linear infinite;
+}
+
+.offroad-cloud-1::before { width: 40px; height: 40px; top: -18px; left: 20px; }
+.offroad-cloud-1::after { width: 55px; height: 35px; top: -12px; left: 50px; }
+
+.offroad-cloud-2 {
+  width: 80px;
+  height: 22px;
+  top: 22%;
+  left: -20%;
+  opacity: 0.6;
+  animation: offroadCloudDrift 70s linear infinite 10s;
+}
+
+.offroad-cloud-2::before { width: 35px; height: 35px; top: -15px; left: 15px; }
+
+.offroad-cloud-3 {
+  width: 60px;
+  height: 18px;
+  top: 8%;
+  left: -10%;
+  opacity: 0.45;
+  animation: offroadCloudDrift 45s linear infinite 25s;
+}
+
+@keyframes offroadCloudDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(calc(100vw + 30%), 0, 0); }
+}
+
+/* ── Vehicle suspension bounce (inner group — preserve animateMotion) ── */
+.offroad-vehicle-body {
+  animation: offroadSuspension 0.55s ease-in-out infinite;
+}
+
+@keyframes offroadSuspension {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-1.5px); }
+  75% { transform: translateY(1px); }
+}
+
+.offroad-headlight-glow {
+  animation: offroadHeadlightPulse 2s ease-in-out infinite;
+}
+
+@keyframes offroadHeadlightPulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+/* ── Dust trail ── */
+.offroad-dust-particle {
+  transform-origin: center;
+}
+
+.offroad-dust-particle.d1 {
+  animation: offroadDust 0.8s ease-out infinite;
+}
+
+.offroad-dust-particle.d2 {
+  animation: offroadDust 0.8s ease-out infinite 0.15s;
+}
+
+.offroad-dust-particle.d3 {
+  animation: offroadDust 0.8s ease-out infinite 0.3s;
+}
+
+@keyframes offroadDust {
+  0% { opacity: 0.6; transform: scale(0.5) translateX(0); }
+  100% { opacity: 0; transform: scale(2) translateX(-20px); }
+}
+
+@keyframes offroadTreeSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.2deg); }
+}
+
+.offroad-tree {
+  transform-origin: 0 22px;
+  animation: offroadTreeSway 4s ease-in-out infinite;
+}
+
+/* ── Fog & mist ── */
+.offroad-fog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 35%;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(200, 220, 210, 0.12) 0%, transparent 100%);
+}
+
+.offroad-fog-1 {
+  bottom: 0;
+  animation: offroadFogDrift 18s ease-in-out infinite;
+}
+
+.offroad-fog-2 {
+  bottom: 15%;
+  opacity: 0.5;
+  animation: offroadFogDrift 22s ease-in-out infinite reverse;
+}
+
+.offroad-mist {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 80%, rgba(255, 255, 255, 0.04) 0%, transparent 60%);
+  animation: offroadMistPulse 15s ease-in-out infinite;
+}
+
+@keyframes offroadFogDrift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.6; }
+  50% { transform: translate3d(15px, -8px, 0); opacity: 1; }
+}
+
+@keyframes offroadMistPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.85; }
+}
+
+/* ── Atmospheric particles ── */
+.offroad-atmo-particles span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  filter: blur(1px);
+}
+
+.offroad-atmo-particles span:nth-child(1) {
+  left: 20%;
+  bottom: 30%;
+  animation: offroadAtmoFloat 12s ease-in-out infinite;
+}
+
+.offroad-atmo-particles span:nth-child(2) {
+  left: 65%;
+  bottom: 45%;
+  animation: offroadAtmoFloat 16s ease-in-out infinite 3s;
+}
+
+.offroad-atmo-particles span:nth-child(3) {
+  left: 40%;
+  bottom: 60%;
+  animation: offroadAtmoFloat 14s ease-in-out infinite 6s;
+}
+
+@keyframes offroadAtmoFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.2; }
+  50% { transform: translate3d(8px, -25px, 0); opacity: 0.5; }
+}
+
+/* ── Auth brand off-road overrides ── */
+.auth-brand--offroad {
+  background: #0f172a;
+  isolation: isolate;
+}
+
+.auth-brand--offroad::before {
+  display: none;
+}
+
+.auth-brand-glass {
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  max-width: 420px;
+}
+
+.auth-text-shadow {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.auth-icon-glow {
+  animation: authFadeScale 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both,
+    authIconGlow 1.4s ease 0.1s both;
+}
+
+@keyframes authIconGlow {
+  0% { box-shadow: 0 0 0 rgba(45, 212, 191, 0); }
+  40% { box-shadow: 0 0 28px rgba(45, 212, 191, 0.45); }
+  100% { box-shadow: 0 0 0 rgba(45, 212, 191, 0); }
+}
+
+/* ── Tablet ── */
+@media (max-width: 900px) {
+  .offroad-cloud-3,
+  .offroad-atmo-particles {
+    display: none;
+  }
+
+  .offroad-fog-2 {
+    opacity: 0.35;
+  }
+
+  .auth-brand-glass {
+    background: rgba(15, 23, 42, 0.5);
+    max-width: 100%;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .offroad-camera {
+    animation-duration: 35s;
+  }
+
+  .offroad-cloud-2,
+  .offroad-sun-rays,
+  .offroad-mist,
+  .offroad-atmo-particles {
+    display: none;
+  }
+
+  .offroad-fog {
+    height: 25%;
+    opacity: 0.5;
+  }
+
+  .offroad-layer[data-depth='2'],
+  .offroad-layer[data-depth='3'] {
+    transform: none;
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .offroad-camera,
+  .offroad-sun,
+  .offroad-sun-rays,
+  .offroad-cloud,
+  .offroad-fog,
+  .offroad-mist,
+  .offroad-tree,
+  .offroad-vehicle-rig,
+  .offroad-dust-particle,
+  .offroad-atmo-particles span {
+    animation: none !important;
+  }
+
+  .offroad-vehicle-rig animateMotion,
+  .offroad-vehicle-rig animatemotion {
+    display: none;
+  }
+
+  .offroad-layer {
+    transform: none !important;
+  }
+
+  .auth-icon-glow {
+    animation: authFadeScale 0.01s both !important;
+  }
+}

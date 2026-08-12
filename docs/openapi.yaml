@@ -1,0 +1,338 @@
+openapi: 3.0.3
+info:
+  title: Vehicle Service Tracker API
+  version: 1.0.0
+  description: REST API for tracking vehicle service, repairs, expenses, and reminders.
+
+servers:
+  - url: http://localhost:3001
+    description: Local development
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - bearerAuth: []
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      security: []
+      responses:
+        '200':
+          description: OK
+
+  /api/auth/register:
+    post:
+      summary: Register a new user
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name: { type: string }
+                email: { type: string, format: email }
+                password: { type: string, minLength: 6 }
+      responses:
+        '201':
+          description: User created
+
+  /api/auth/login:
+    post:
+      summary: Login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        '200':
+          description: JWT token returned
+
+  /api/auth/me:
+    get:
+      summary: Get current user
+      responses:
+        '200':
+          description: User profile
+
+  /api/vehicles:
+    get:
+      summary: List all vehicles for current user
+      responses:
+        '200':
+          description: Array of vehicles
+    post:
+      summary: Create a vehicle
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [make, model, registration_number]
+              properties:
+                make: { type: string }
+                model: { type: string }
+                registration_number: { type: string }
+                purchase_date: { type: string, format: date }
+                current_mileage: { type: integer }
+      responses:
+        '201':
+          description: Vehicle created
+
+  /api/vehicles/{id}:
+    get:
+      summary: Get vehicle by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Vehicle details
+    put:
+      summary: Update vehicle
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Updated vehicle
+    delete:
+      summary: Delete vehicle
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '204':
+          description: Deleted
+
+  /api/vehicles/{id}/service-records:
+    get:
+      summary: List service records
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Service records
+    post:
+      summary: Add service record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [service_date, mileage_at_service, description]
+              properties:
+                service_date: { type: string, format: date }
+                mileage_at_service: { type: integer }
+                description: { type: string }
+                cost: { type: number }
+                service_center: { type: string }
+                next_service_due_date: { type: string, format: date }
+                next_service_due_mileage: { type: integer }
+      responses:
+        '201':
+          description: Service record created
+
+  /api/vehicles/{id}/service-records/{recordId}:
+    put:
+      summary: Update service record
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+        - { name: recordId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: Updated
+    delete:
+      summary: Delete service record
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+        - { name: recordId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '204':
+          description: Deleted
+
+  /api/vehicles/{id}/repair-records:
+    get:
+      summary: List repair records
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Repair records
+    post:
+      summary: Add repair record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [repair_date, issue_description]
+              properties:
+                repair_date: { type: string, format: date }
+                issue_description: { type: string }
+                part_replaced: { type: string }
+                cost: { type: number }
+                workshop: { type: string }
+      responses:
+        '201':
+          description: Repair record created
+
+  /api/vehicles/{id}/repair-records/{recordId}:
+    put:
+      summary: Update repair record
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+        - { name: recordId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: Updated
+    delete:
+      summary: Delete repair record
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+        - { name: recordId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '204':
+          description: Deleted
+
+  /api/vehicles/{id}/insurance:
+    get:
+      summary: Get insurance details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Insurance details or null
+    put:
+      summary: Create or update insurance
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                provider: { type: string }
+                policy_number: { type: string }
+                start_date: { type: string, format: date }
+                expiry_date: { type: string, format: date }
+                premium_amount: { type: number }
+                document: { type: string, format: binary }
+      responses:
+        '200':
+          description: Insurance saved
+
+  /api/vehicles/{id}/puc:
+    get:
+      summary: Get PUC details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: PUC details or null
+    put:
+      summary: Create or update PUC
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                certificate_number: { type: string }
+                issue_date: { type: string, format: date }
+                expiry_date: { type: string, format: date }
+                document: { type: string, format: binary }
+      responses:
+        '200':
+          description: PUC saved
+
+  /api/vehicles/{id}/expenses:
+    get:
+      summary: Aggregated expense report
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: from
+          in: query
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          schema: { type: string, format: date }
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [service, repair, insurance, puc]
+      responses:
+        '200':
+          description: Expense report with summary and chart data
+
+  /api/vehicles/{id}/reminders:
+    get:
+      summary: Get active reminders and status badges
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Reminders and badge statuses
